@@ -4,36 +4,39 @@ hide:
 ---
 !!! Warning
 
-    Deploying Jupyterhub requires an existing [Kubernetes cluster](../kubernetes.md).
+    JupyterHub runs on a [Kubernetes cluster](../kubernetes.md) selected in Azimuth or provided for your tenancy by the site operator.
 
 ### Introduction
-[JupyterHub](https://zero-to-jupyterhub.readthedocs.io/en/latest/) allows users to interact with a computing environment through a webpage. As most devices have access to a web browser, JupyterHub makes it is easy to provide and standardize the computing environment for a group of people (e.g., for a class of students or an analytics team). JupyterHub is a web-interface through which many "singleuser" Jupyter notebooks (one per user) may be launched.
+[JupyterHub](https://zero-to-jupyterhub.readthedocs.io/en/latest/) allows users to interact with a computing environment through a webpage.
+As most devices have access to a web browser, JupyterHub makes it easy to provide and standardize the computing environment for a group of people (e.g., for a class of students or an analytics team).
+JupyterHub is a web-interface through which many "singleuser" Jupyter notebooks (one per user) may be launched.
 
-The JupyterHub Kubernetes application is provided as part of the Azimuth science platforms collection. It is installed using the Applications dashboard of an Kubernetes cluster, which is powered by [Kubeapps](https://kubeapps.dev/). The Applications dashboard is available from the Services list of your Kubernetes cluster.
-
-The Applications dashboard shows both installed Applications and a Catalog of applications available for installation. The applications in the catalog are determined by your cloud operator. To learn more about the Applications dashboard, visit the Kubeapps [documentation](https://kubeapps.dev/docs/latest/howto/dashboard/).
-
+JupyterHub is deployed from the Azimuth Platforms page.
+The available templates and versions are determined by your site operator.
+If JupyterHub is not listed, ask your site operator whether it is available for your tenancy.
 
 ### Launch process
-!!! Warning
 
-    Before deploying Jupyterhub, ensure that you are working in the correct Kubernetes namespace, which is likely to be "default" unless you are an advanced user. View and change your current namespace using the "Current Context" dialog in the top-right of the Applications dashboard.
+1. [Sign in to Azimuth and select your tenancy](../../getting-started/getting-started.md).
 
-1. Follow the Kubeapps [documentation](https://kubeapps.dev/docs/latest/howto/dashboard/) to deploy an application, selecting **jupyterhub-azimuth** as the application that you wish to deploy.
+1. On the Platforms page, select **New platform**, then select **JupyterHub**.
 
-1. When prompted, use the form to customise your deployment:
+1. Use the form to customise your deployment.
+    The options depend on the template version offered by your site:
 
     | Option | Explanation |
     |--------|-------------|
-    | **Name** | A name for your JupyterHub deployment. Names must be unique per-namespace. |
-    | **JupyterHub identifier** | The name that your JupyterHub service will have in the Services list of your Kubernetes cluster. |
-    | **CPU guarantee for each single user notebook** | Singleuser notebooks will only launch on a Kubernetes worker node with this many free [CPUs](https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/#meaning-of-cpu). |
-    | **CPU limit for each single user notebook** | Singleuser notebooks will be limited to using this amount of [CPU](https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/#meaning-of-cpu). |
-    | **Memory guarantee for each single user notebook** | Singleuser notebooks will only launch on a Kubernetes worker node with this much free [memory](https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/#meaning-of-memory). |
-    | **Memory limit for each single user notebook** | Singleuser notebooks will be limited to using this amount of [memory](https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/#meaning-of-memory). |
-    | **Local storage capacity for each user notebook** | Singleuser notebooks will have cloud volumes (virtual disks) of this size attached to them. |
-    
-1. When you have completed the form, start the deployment.
+    | **Platform name** | A name for your JupyterHub deployment, unique among apps in the tenancy. |
+    | **Kubernetes cluster** | If shown, select the cluster to use, or use the **+** button to create one. |
+    | **Notebook CPUs** | The CPU limit for each user's notebook. |
+    | **Notebook RAM** | The memory limit for each user's notebook. |
+    | **Notebook storage** | The persistent storage capacity for each user's notebook. |
 
-1. After the deployment has completed, your JupyterHub instance is available from the Services menu of your Kubernetes cluster.
+1. Select **Create platform** to start the deployment.
+    New apps use the latest version offered by the selected template.
 
+1. Wait for the app to reach **Deployed**, then open the **Jupyter Notebook** service on its platform card.
+    Sign in if asked, then select a notebook environment if prompted.
+
+Before deleting the app or its cluster, save any notebooks and data you need to keep.
+See [Deleting a platform](../../getting-started/getting-started.md#delete-a-platform-you-no-longer-need) for cleanup.
