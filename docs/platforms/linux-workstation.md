@@ -96,7 +96,7 @@ Start the Jupyter notebook container:
 
 Once the container has started, a link providing access to the web interface will be printed to the console. Navigating to this link in a web browser should present a Jupyter notebook web interface resembling the one shown below:
 
-![Jupyter notebook web interface](/docs/assets/images/jupyter-notebook-interface.png)
+![Jupyter notebook web interface](../assets/images/jupyter-notebook-interface.png)
 
 As this is a base notebook it won't contain many applications to explore, more notebooks to build can be found in the [docker-stacks](https://github.com/jupyter/docker-stacks) repository and may have a similar setup procedure to the base notebook.
 
